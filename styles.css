@@ -1,0 +1,489 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(to bottom, #000428, #004e92);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 30px;
+    padding: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #ffdde1;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #a9d1ff;
+    font-weight: 600;
+}
+
+/* Solar System */
+.solar-system {
+    position: relative;
+    width: 800px;
+    height: 800px;
+    margin: 0 auto 40px;
+    border-radius: 50%;
+    overflow: visible;
+}
+
+/* Sun */
+.sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #ffd000, #ff8c00, #ff4500);
+    border-radius: 50%;
+    box-shadow: 0 0 60px #ff4500, 0 0 100px #ff8c00;
+    z-index: 10;
+    animation: sunPulse 4s infinite alternate;
+}
+
+.sun-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background-color: #ff4757;
+    clip-path: polygon(50% 15%, 61% 0, 75% 0, 85% 15%, 50% 75%, 15% 15%, 25% 0, 39% 0);
+    animation: heartbeat 1.5s infinite;
+}
+
+/* Orbits */
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+.mercury-orbit {
+    width: 180px;
+    height: 180px;
+    animation: spin 8s linear infinite;
+}
+
+.venus-orbit {
+    width: 260px;
+    height: 260px;
+    animation: spin 12s linear infinite;
+}
+
+.earth-orbit {
+    width: 350px;
+    height: 350px;
+    animation: spin 16s linear infinite;
+}
+
+.mars-orbit {
+    width: 440px;
+    height: 440px;
+    animation: spin 20s linear infinite;
+}
+
+.jupiter-orbit {
+    width: 550px;
+    height: 550px;
+    animation: spin 30s linear infinite;
+}
+
+.saturn-orbit {
+    width: 700px;
+    height: 700px;
+    animation: spin 40s linear infinite;
+}
+
+/* Planets */
+.planet {
+    position: absolute;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.planet:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+.mercury {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(to bottom, #a9a9a9, #696969);
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.venus {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(to bottom, #ffcc99, #cc9966);
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.earth {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(to bottom, #6495ed, #2e8b57);
+    top: -17.5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.mars {
+    width: 25px;
+    height: 25px;
+    background: linear-gradient(to bottom, #ff6347, #8b4513);
+    top: -12.5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.jupiter {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(to bottom, #ffcc99, #cc9966);
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.saturn {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(to bottom, #f0e68c, #daa520);
+    top: -27.5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Planet details */
+.moon {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ddd;
+    border-radius: 50%;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: moonOrbit 5s linear infinite;
+}
+
+.rings {
+    position: absolute;
+    width: 100px;
+    height: 20px;
+    border: 5px solid rgba(218, 165, 32, 0.7);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg);
+}
+
+/* Hearts on planets */
+.planet-heart {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ff4757;
+    font-size: 12px;
+    animation: float 3s infinite ease-in-out;
+}
+
+/* Comet */
+.comet {
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #ffffff, #a9d1ff);
+    border-radius: 50%;
+    z-index: 5;
+    animation: cometFly 25s linear infinite;
+}
+
+.comet-tail {
+    position: absolute;
+    width: 100px;
+    height: 5px;
+    background: linear-gradient(to right, transparent, #a9d1ff);
+    top: 50%;
+    left: -100px;
+    transform: translateY(-50%);
+}
+
+.comet-heart {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffdde1;
+    font-size: 14px;
+    animation: spin 2s linear infinite;
+}
+
+/* Floating hearts */
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.floating-hearts::before,
+.floating-hearts::after,
+.floating-hearts div {
+    content: '❤';
+    position: absolute;
+    color: rgba(255, 221, 225, 0.7);
+    font-size: 20px;
+    animation: floatAround 15s infinite linear;
+}
+
+.floating-hearts::before {
+    top: 20%;
+    left: 30%;
+    animation-delay: 0s;
+}
+
+.floating-hearts::after {
+    top: 60%;
+    left: 70%;
+    animation-delay: 5s;
+}
+
+.floating-hearts div:nth-child(1) {
+    top: 40%;
+    left: 10%;
+    animation-delay: 10s;
+}
+
+.floating-hearts div:nth-child(2) {
+    top: 80%;
+    left: 40%;
+    animation-delay: 7s;
+}
+
+.floating-hearts div:nth-child(3) {
+    top: 30%;
+    left: 80%;
+    animation-delay: 12s;
+}
+
+/* Controls */
+.controls {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 30px auto;
+    max-width: 800px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    align-items: center;
+}
+
+button {
+    background: linear-gradient(to right, #ff6b9d, #ff8e53);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 20px;
+}
+
+input[type="range"] {
+    width: 150px;
+    accent-color: #ff6b9d;
+}
+
+/* Love message box */
+.love-message {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ff6b9d;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 800px;
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.love-message h2 {
+    color: #ffdde1;
+    margin-bottom: 15px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+}
+
+#messageText {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #a9d1ff;
+    min-height: 60px;
+}
+
+/* Instructions and footer */
+.instructions {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 800px;
+    font-size: 0.9rem;
+}
+
+footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #a9d1ff;
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes sunPulse {
+    0% { box-shadow: 0 0 60px #ff4500, 0 0 100px #ff8c00; }
+    100% { box-shadow: 0 0 90px #ff4500, 0 0 140px #ff8c00; }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes moonOrbit {
+    from { transform: translateX(-50%) rotate(0deg) translateX(30px) rotate(0deg); }
+    to { transform: translateX(-50%) rotate(360deg) translateX(30px) rotate(-360deg); }
+}
+
+@keyframes cometFly {
+    0% { top: 100px; left: 100px; opacity: 1; }
+    100% { top: 700px; left: 900px; opacity: 0; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+@keyframes floatAround {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .solar-system {
+        width: 500px;
+        height: 500px;
+    }
+    
+    .mercury-orbit { width: 110px; height: 110px; }
+    .venus-orbit { width: 160px; height: 160px; }
+    .earth-orbit { width: 210px; height: 210px; }
+    .mars-orbit { width: 270px; height: 270px; }
+    .jupiter-orbit { width: 340px; height: 340px; }
+    .saturn-orbit { width: 430px; height: 430px; }
+    
+    h1 { font-size: 2.5rem; }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .speed-control {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 550px) {
+    .solar-system {
+        width: 350px;
+        height: 350px;
+    }
+    
+    .mercury-orbit { width: 80px; height: 80px; }
+    .venus-orbit { width: 120px; height: 120px; }
+    .earth-orbit { width: 160px; height: 160px; }
+    .mars-orbit { width: 200px; height: 200px; }
+    .jupiter-orbit { width: 250px; height: 250px; }
+    .saturn-orbit { width: 320px; height: 320px; }
+    
+    h1 { font-size: 2rem; }
+    .subtitle { font-size: 1rem; }
+}
